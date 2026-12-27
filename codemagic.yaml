@@ -13,4 +13,4 @@ workflows:
           pip install flet
           flet build ipa --yes --org com.ahmed.studentapp --product "Student App" -- --no-codesign
     artifacts:
-      - build/ipa/*.ipa
+      - build/**/*.ipa
