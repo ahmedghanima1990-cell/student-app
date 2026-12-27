@@ -11,6 +11,6 @@ workflows:
           pip install --upgrade pip
           pip install -r requirements.txt
           pip install flet
-          flet build ipa --no-codesign --org com.ahmed.studentapp --product "Student App"
+          flet build ipa --org com.ahmed.studentapp --product "Student App" -- --no-codesign
     artifacts:
       - build/ipa/*.ipa
