@@ -12,5 +12,9 @@ workflows:
           pip install -r requirements.txt
           pip install flet
           flet build ipa --yes --org com.ahmed.studentapp --product "Student App" -- --no-codesign
+          APP_PATH=$(find build -name "*.app" -type d | head -n 1)
+          mkdir -p Payload
+          cp -r "$APP_PATH" Payload/
+          zip -r StudentApp.ipa Payload
     artifacts:
-      - build/**/*.ipa
+      - StudentApp.ipa
